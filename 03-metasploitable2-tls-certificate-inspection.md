@@ -45,3 +45,10 @@ cat server-cert.pem
   ```bash
   openssl x509 -in server-cert.pem -text -noout
   ```
+
+---
+
+## 4. Remediation (How to Fix / Harden)
+- **Enforce Strict Key Permissions:** Keep private keys (`*-key.pem`) strictly `0600` (`root:root` or dedicated service user only) so non-privileged users cannot read or copy them.
+- **Rotate Exposed Keys Immediately:** If a private key (`ca-key.pem` or `server-key.pem`) is ever exposed or shared across environments, revoke the certificate and generate a fresh keypair.
+- **Use Modern TLS & Separate CA Storage:** Never store the root CA private key (`ca-key.pem`) on an internet-facing or application server; keep CA keys offline.
