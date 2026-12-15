@@ -58,3 +58,10 @@ meterpreter > getsystem
 ## 4. Next Lab Checklist (Manual OSCP Practice)
 - [ ] Capture `systeminfo` and `ipconfig /all` during initial enumeration.
 - [ ] Practice manual Windows privilege escalation (unquoted service paths, weak service permissions, or `SeImpersonatePrivilege` on a non-SYSTEM service account) without Meterpreter.
+
+---
+
+## 5. Remediation (How to Fix / Harden)
+- **Apply Principle of Least Privilege:** Never run web, database, or third-party application services under `NT AUTHORITY\SYSTEM` or `Administrator`. Use dedicated low-privileged service accounts.
+- **Restrict Token Privileges:** Remove `SeImpersonatePrivilege` and `SeAssignPrimaryTokenPrivilege` from standard or unnecessary service accounts via Local Security Policy (`secpol.msc` -> *User Rights Assignment*).
+- **Patch & Retire Legacy OS:** Windows 7 (`6.1.7601`) is End-of-Life (EOL). Upgrade to a supported Windows release with up-to-date security patches and Credential Guard enabled.
